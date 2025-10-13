@@ -13,5 +13,24 @@ export default defineConfig({
     alias: {
       '@': '/app/frontend'
     }
+  },
+  build: {
+    // Generate manifest for Rails asset pipeline
+    manifest: true,
+    // Use Rollup for better tree-shaking
+    rollupOptions: {
+      output: {
+        // Manual chunk splitting for better caching
+        manualChunks: {
+          // Separate vendor chunks for better long-term caching
+          svelte: ['svelte'],
+          inertia: ['@inertiajs/svelte']
+        }
+      }
+    },
+    // Target modern browsers for smaller bundle sizes
+    target: 'es2020',
+    // Source maps for production debugging
+    sourcemap: true
   }
 })
