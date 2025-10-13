@@ -1,5 +1,5 @@
 class SessionsController < ApplicationController
-  allow_unauthenticated_access only: %i[ new ]
+  allow_unauthenticated_access only: :new
 
   def new
     render inertia: "auth/SignIn"

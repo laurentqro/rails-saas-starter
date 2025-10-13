@@ -1,4 +1,5 @@
 class MagicLinksController < ApplicationController
+  allow_unauthenticated_access
   rate_limit to: 5, within: 15.minutes, only: :create, with: -> { render json: { error: "Too many requests" }, status: :too_many_requests }
 
   def create
