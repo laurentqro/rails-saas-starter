@@ -39,5 +39,16 @@ module ActiveSupport
     fixtures :all
 
     # Add more helper methods to be used by all tests here...
+
+    # Helper method to sign in a user for integration tests
+    def sign_in_as(user)
+      session = user.sessions.create!(user_agent: "test", ip_address: "127.0.0.1")
+      # Generate signed cookie value using Rails' MessageVerifier with correct secret and salt
+      # The salt must match what ActionDispatch::Cookies uses
+      secret = Rails.application.key_generator.generate_key("signed cookie")
+      verifier = ActiveSupport::MessageVerifier.new(secret)
+      signed_value = verifier.generate(session.id)
+      cookies[:session_id] = signed_value
+    end
   end
 end

@@ -34,7 +34,7 @@ class MagicLinksController < ApplicationController
     else
       magic_link.mark_as_used!
       start_new_session_for(magic_link.user)
-      redirect_to root_path, notice: "Successfully signed in"
+      redirect_to app_root_path, notice: "Successfully signed in"
     end
   end
 

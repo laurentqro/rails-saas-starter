@@ -33,7 +33,7 @@ class MagicLinksControllerTest < ActionDispatch::IntegrationTest
 
     get verify_magic_link_path(token: link.token)
 
-    assert_redirected_to root_path
+    assert_redirected_to app_root_path
     assert link.reload.used?
 
     # Verify a session cookie was set
