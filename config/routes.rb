@@ -7,6 +7,16 @@ Rails.application.routes.draw do
   # Authenticated app (authentication handled by ApplicationController)
   get "app", to: "app#index", as: :app_root
 
+  # Settings
+  namespace :settings do
+    get :profile
+    get :account
+    get :team
+    get :billing
+    get :notifications
+  end
+  get "settings", to: redirect("/settings/profile")
+
   # Health check
   get "up" => "rails/health#show", as: :rails_health_check
 
