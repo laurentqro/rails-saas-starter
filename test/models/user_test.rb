@@ -52,7 +52,7 @@ class UserTest < ActiveSupport::TestCase
   end
 
   test "default role is member" do
-    user = User.create!(email: "member@example.com", name: "Member", account: accounts(:basic))
+    user = User.create!(email: "newmember@example.com", name: "New Member", account: accounts(:basic))
     assert user.member?
   end
 
@@ -72,7 +72,7 @@ class UserTest < ActiveSupport::TestCase
   end
 
   test "admin? returns false for member" do
-    user = User.create!(email: "member@example.com", name: "Member", account: accounts(:basic), role: :member)
+    user = User.create!(email: "testmember@example.com", name: "Test Member", account: accounts(:basic), role: :member)
     assert_not user.admin?
   end
 end

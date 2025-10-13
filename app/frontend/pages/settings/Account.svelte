@@ -75,9 +75,9 @@
 
           <!-- Plan Type (read-only) -->
           <div>
-            <label class="block text-sm font-medium text-gray-700 mb-1">
+            <div class="block text-sm font-medium text-gray-700 mb-1">
               Current Plan
-            </label>
+            </div>
             <div class="mt-1 px-3 py-2 bg-gray-50 border border-gray-300 rounded-md text-sm text-gray-700">
               {account.plan_type || 'Free'}
             </div>
