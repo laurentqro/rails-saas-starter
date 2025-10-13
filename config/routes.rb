@@ -30,6 +30,8 @@ Rails.application.routes.draw do
     resources :users, only: [:index, :show, :update, :destroy]
     post "users/:id/impersonate", to: "impersonations#create", as: :impersonate_user
     delete "impersonations", to: "impersonations#destroy", as: :stop_impersonating
+    resources :subscriptions, only: [:index]
+    resources :admins, only: [:index, :create, :destroy]
     root "dashboard#index"
   end
 
