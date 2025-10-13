@@ -27,4 +27,16 @@ class CurrentTest < ActiveSupport::TestCase
     Current.session = nil
     assert_nil Current.account
   end
+
+  test "Current.admin returns nil when admin_session is nil" do
+    Current.admin_session = nil
+    assert_nil Current.admin
+  end
+
+  test "Current.admin delegates to admin_session.admin" do
+    admin = admins(:super_admin)
+    admin_session = admin_sessions(:one)
+    Current.admin_session = admin_session
+    assert_equal admin, Current.admin
+  end
 end
