@@ -27,15 +27,12 @@ development:
   queue:
     <<: *primary_development
     database: rails_saas_starter_development
-    schema_search_path: solid_queue,public
   cache:
     <<: *primary_development
     database: rails_saas_starter_development
-    schema_search_path: solid_cache,public
   cable:
     <<: *primary_development
     database: rails_saas_starter_development
-    schema_search_path: solid_cable,public
 
   # The specified database role being used to connect to PostgreSQL.
   # To create additional roles in PostgreSQL see `$ createuser --help`.
@@ -74,15 +71,12 @@ test:
   queue:
     <<: *primary_test
     database: rails_saas_starter_test
-    schema_search_path: solid_queue,public
   cache:
     <<: *primary_test
     database: rails_saas_starter_test
-    schema_search_path: solid_cache,public
   cable:
     <<: *primary_test
     database: rails_saas_starter_test
-    schema_search_path: solid_cable,public
 
 # As with config/credentials.yml, you never want to store sensitive information,
 # like your database password, in your source code. If your source code is
