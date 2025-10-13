@@ -1,18 +1,14 @@
+<!-- app/frontend/pages/App.svelte -->
 <script>
   import { page } from '@inertiajs/svelte'
+  import Header from '../components/Header.svelte'
 
   const user = $derived($page.props.current_user)
   const account = $derived($page.props.current_account)
 </script>
 
 <div class="min-h-screen bg-gray-50">
-  <header class="bg-white shadow">
-    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-6">
-      <h1 class="text-3xl font-bold text-gray-900">
-        Welcome, {user?.name || user?.email}!
-      </h1>
-    </div>
-  </header>
+  <Header />
 
   <main class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8">
     <div class="bg-white shadow rounded-lg p-6">
