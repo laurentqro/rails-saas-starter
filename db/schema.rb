@@ -10,7 +10,7 @@
 #
 # It's strongly recommended that you check this file into your version control system.
 
-ActiveRecord::Schema[8.0].define(version: 2025_10_13_113936) do
+ActiveRecord::Schema[8.0].define(version: 2025_10_13_115506) do
   # These are extensions that must be enabled in order to support this database
   enable_extension "pg_catalog.plpgsql"
 
@@ -50,6 +50,15 @@ ActiveRecord::Schema[8.0].define(version: 2025_10_13_113936) do
     t.index ["user_id"], name: "index_notifications_on_user_id"
   end
 
+  create_table "sessions", force: :cascade do |t|
+    t.bigint "user_id", null: false
+    t.string "ip_address"
+    t.string "user_agent"
+    t.datetime "created_at", null: false
+    t.datetime "updated_at", null: false
+    t.index ["user_id"], name: "index_sessions_on_user_id"
+  end
+
   create_table "subscriptions", force: :cascade do |t|
     t.bigint "account_id", null: false
     t.string "polar_subscription_id"
@@ -65,10 +74,10 @@ ActiveRecord::Schema[8.0].define(version: 2025_10_13_113936) do
   end
 
   create_table "users", force: :cascade do |t|
-    t.string "email"
+    t.string "email", null: false
     t.string "name"
     t.string "avatar_url"
-    t.integer "role", default: 0
+    t.integer "role", default: 0, null: false
     t.bigint "account_id", null: false
     t.datetime "created_at", null: false
     t.datetime "updated_at", null: false
@@ -78,6 +87,7 @@ ActiveRecord::Schema[8.0].define(version: 2025_10_13_113936) do
 
   add_foreign_key "magic_links", "users"
   add_foreign_key "notifications", "users"
+  add_foreign_key "sessions", "users"
   add_foreign_key "subscriptions", "accounts"
   add_foreign_key "users", "accounts"
 end

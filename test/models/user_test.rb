@@ -46,6 +46,11 @@ class UserTest < ActiveSupport::TestCase
     assert_respond_to user, :magic_links
   end
 
+  test "has many sessions" do
+    user = users(:owner)
+    assert_respond_to user, :sessions
+  end
+
   test "default role is member" do
     user = User.create!(email: "member@example.com", name: "Member", account: accounts(:basic))
     assert user.member?
