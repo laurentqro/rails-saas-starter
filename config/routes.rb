@@ -23,6 +23,12 @@ Rails.application.routes.draw do
   end
   get "settings", to: redirect("/settings/profile")
 
+  # Admin
+  namespace :admin do
+    resource :session, only: [:new, :create, :destroy]
+    root "dashboard#index"
+  end
+
   # Health check
   get "up" => "rails/health#show", as: :rails_health_check
 

@@ -50,5 +50,14 @@ module ActiveSupport
       signed_value = verifier.generate(session.id)
       cookies[:session_id] = signed_value
     end
+
+    # Helper method to sign in an admin for integration tests
+    def sign_in_as_admin(admin)
+      admin_session = admin.admin_sessions.create!(user_agent: "test", ip_address: "127.0.0.1")
+      secret = Rails.application.key_generator.generate_key("signed cookie")
+      verifier = ActiveSupport::MessageVerifier.new(secret)
+      signed_value = verifier.generate(admin_session.id)
+      cookies[:admin_session_id] = signed_value
+    end
   end
 end
