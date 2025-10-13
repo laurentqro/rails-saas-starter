@@ -13,7 +13,11 @@ class SettingsController < ApplicationController
   end
 
   def team
-    render inertia: "settings/Team"
+    members = current_account.users.order(created_at: :asc)
+    render inertia: "settings/Team", props: {
+      members: members.as_json(only: [:id, :email, :name, :role, :created_at]),
+      is_admin: current_user.admin?
+    }
   end
 
   def billing
