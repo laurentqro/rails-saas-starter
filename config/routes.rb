@@ -10,6 +10,9 @@ Rails.application.routes.draw do
   # User management
   resources :users, only: [:update]
 
+  # Account management
+  resources :accounts, only: [:update]
+
   # Settings
   namespace :settings do
     get :profile

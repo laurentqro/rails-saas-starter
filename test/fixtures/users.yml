@@ -10,6 +10,12 @@ admin:
   role: 1
   account: basic
 
+member:
+  email: member@example.com
+  name: Member User
+  role: 0
+  account: basic
+
 premium_owner:
   email: premium@example.com
   name: Premium Owner

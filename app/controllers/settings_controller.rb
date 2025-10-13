@@ -6,7 +6,10 @@ class SettingsController < ApplicationController
   end
 
   def account
-    render inertia: "settings/Account"
+    render inertia: "settings/Account", props: {
+      account: current_account.as_json(only: [:id, :name, :subdomain, :plan_type]),
+      is_admin: current_user.admin?
+    }
   end
 
   def team
