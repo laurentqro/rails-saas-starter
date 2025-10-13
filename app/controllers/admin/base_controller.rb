@@ -6,5 +6,16 @@ class Admin::BaseController < ApplicationController
   # Don't require user authentication for admin area
   skip_before_action :require_authentication, raise: false
 
-  # Note: layout "admin" will be added when AdminLayout is created in Task 5
+  layout "admin"
+
+  inertia_share do
+    if admin_authenticated?
+      {
+        current_admin: current_admin.as_json(only: [:id, :email, :name]),
+        impersonating_user: Current.user&.as_json(only: [:id, :email, :name])
+      }
+    else
+      {}
+    end
+  end
 end
