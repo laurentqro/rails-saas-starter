@@ -7,6 +7,9 @@ Rails.application.routes.draw do
   # Authenticated app (authentication handled by ApplicationController)
   get "app", to: "app#index", as: :app_root
 
+  # User management
+  resources :users, only: [:update]
+
   # Settings
   namespace :settings do
     get :profile
