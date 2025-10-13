@@ -22,7 +22,7 @@ class Admin::ImpersonationsControllerTest < ActionDispatch::IntegrationTest
     # Stop impersonation
     delete admin_stop_impersonating_path
 
-    assert_redirected_to admin_users_path
+    assert_redirected_to admin_user_path(@user)
     assert_nil session[:impersonating_user_id]
   end
 

@@ -14,14 +14,16 @@ class ApplicationController < ActionController::Base
         current_user: Current.user&.as_json(only: [:id, :email, :name, :avatar_url, :role]),
         current_account: Current.account&.as_json(only: [:id, :name, :subdomain, :plan_type]),
         authenticated: true,
-        is_super_admin: ENV.fetch('SUPER_ADMIN_EMAILS', '').split(',').include?(Current.user&.email)
+        is_super_admin: ENV.fetch('SUPER_ADMIN_EMAILS', '').split(',').include?(Current.user&.email),
+        impersonating_user: session[:impersonating_user_id] ? Current.user&.as_json(only: [:id, :email, :name]) : nil
       }
     else
       {
         current_user: nil,
         current_account: nil,
         authenticated: false,
-        is_super_admin: false
+        is_super_admin: false,
+        impersonating_user: nil
       }
     end
   end

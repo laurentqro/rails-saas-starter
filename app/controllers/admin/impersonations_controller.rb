@@ -22,6 +22,9 @@ class Admin::ImpersonationsController < Admin::BaseController
   end
 
   def destroy
+    # Store the user ID before clearing the session
+    impersonated_user_id = session[:impersonating_user_id]
+
     # Clear impersonation flag from Rails session
     session.delete(:impersonating_user_id)
 
@@ -31,6 +34,11 @@ class Admin::ImpersonationsController < Admin::BaseController
       cookies.delete(:session_id)
     end
 
-    redirect_to admin_users_path, notice: "Stopped impersonating"
+    # Redirect back to the user's admin page if available, otherwise to users list
+    if impersonated_user_id
+      redirect_to admin_user_path(impersonated_user_id), notice: "Stopped impersonating"
+    else
+      redirect_to admin_users_path, notice: "Stopped impersonating"
+    end
   end
 end
