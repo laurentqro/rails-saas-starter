@@ -2,6 +2,7 @@ class User < ApplicationRecord
   belongs_to :account
   has_many :sessions, dependent: :destroy
   has_many :magic_links, dependent: :destroy
+  has_many :notifications, dependent: :destroy
 
   enum :role, { member: 0, admin: 1, owner: 2 }
 

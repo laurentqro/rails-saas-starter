@@ -26,6 +26,7 @@ Rails.application.routes.draw do
   # Admin
   namespace :admin do
     resource :session, only: [:new, :create, :destroy]
+    resources :accounts, only: [:index, :show, :update, :destroy]
     root "dashboard#index"
   end
 
