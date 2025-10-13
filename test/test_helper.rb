@@ -1,26 +1,32 @@
-ENV["RAILS_ENV"] ||= "test"
-require_relative "../config/environment"
-require "rails/test_help"
-require "minitest/reporters"
-
-# SimpleCov for coverage
+# SimpleCov must be started BEFORE loading Rails environment
 require "simplecov"
 SimpleCov.start "rails" do
+  # Filter out test files, config, and vendor code
   add_filter "/test/"
   add_filter "/config/"
   add_filter "/vendor/"
-  add_filter "app/controllers/application_controller.rb"
-  add_filter "app/jobs/application_job.rb"
-  add_filter "app/mailers/application_mailer.rb"
+
+  # Filter out files that are pure framework boilerplate with no custom logic
   add_filter "app/channels/application_cable"
 
+  # Group application code by type
   add_group "Models", "app/models"
   add_group "Controllers", "app/controllers"
   add_group "Jobs", "app/jobs"
   add_group "Mailers", "app/mailers"
+  add_group "Concerns", "app/controllers/concerns"
 
-  # minimum_coverage 100  # TODO: Fix SimpleCov configuration for Rails 8
+  # Track coverage percentage
+  # minimum_coverage 90  # Uncomment when ready to enforce coverage threshold
+
+  # Enable branch coverage for better insights
+  enable_coverage :branch
 end
+
+ENV["RAILS_ENV"] ||= "test"
+require_relative "../config/environment"
+require "rails/test_help"
+require "minitest/reporters"
 
 Minitest::Reporters.use! [
   Minitest::Reporters::SpecReporter.new,
