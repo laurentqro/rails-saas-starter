@@ -13,13 +13,15 @@ class ApplicationController < ActionController::Base
       {
         current_user: Current.user&.as_json(only: [:id, :email, :name, :avatar_url, :role]),
         current_account: Current.account&.as_json(only: [:id, :name, :subdomain, :plan_type]),
-        authenticated: true
+        authenticated: true,
+        is_super_admin: ENV.fetch('SUPER_ADMIN_EMAILS', '').split(',').include?(Current.user&.email)
       }
     else
       {
         current_user: nil,
         current_account: nil,
-        authenticated: false
+        authenticated: false,
+        is_super_admin: false
       }
     end
   end

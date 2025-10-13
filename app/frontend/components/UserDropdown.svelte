@@ -1,6 +1,6 @@
 <!-- app/frontend/components/UserDropdown.svelte -->
 <script>
-  import { router } from '@inertiajs/svelte'
+  import { router, page } from '@inertiajs/svelte'
 
   let { user, account } = $props()
   let isOpen = $state(false)
@@ -66,11 +66,22 @@
     >
       <a
         href="/settings/profile"
+        onclick={closeDropdown}
         role="menuitem"
         class="block px-4 py-2 text-sm text-gray-700 hover:bg-gray-100"
       >
         Profile
       </a>
+      {#if $page.props.is_super_admin}
+        <a
+          href="/admin"
+          onclick={closeDropdown}
+          role="menuitem"
+          class="block px-4 py-2 text-sm text-gray-700 hover:bg-gray-100"
+        >
+          Admin Panel
+        </a>
+      {/if}
       <a
         href="/settings/account"
         role="menuitem"
