@@ -2,6 +2,7 @@ class Admin::BaseController < ApplicationController
   include AdminAuthentication
 
   before_action :require_admin
+  before_action :set_current_user_session_if_impersonating
 
   # Don't require user authentication for admin area
   skip_before_action :require_authentication, raise: false
@@ -16,6 +17,14 @@ class Admin::BaseController < ApplicationController
       }
     else
       {}
+    end
+  end
+
+  private
+
+  def set_current_user_session_if_impersonating
+    if session[:impersonating_user_id] && cookies.signed[:session_id]
+      Current.session = Session.find_by(id: cookies.signed[:session_id])
     end
   end
 end

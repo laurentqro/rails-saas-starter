@@ -2,12 +2,18 @@
 <script>
   import { page } from '@inertiajs/svelte'
   import Header from '../components/Header.svelte'
+  import ImpersonationBanner from '../components/ImpersonationBanner.svelte'
 
   const user = $derived($page.props.current_user)
   const account = $derived($page.props.current_account)
+  const impersonating = $derived($page.props.impersonating_user)
 </script>
 
 <div class="min-h-screen bg-gray-50">
+  {#if impersonating}
+    <ImpersonationBanner user={impersonating} />
+  {/if}
+
   <Header />
 
   <main class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8">

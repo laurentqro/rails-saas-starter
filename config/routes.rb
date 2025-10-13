@@ -27,6 +27,9 @@ Rails.application.routes.draw do
   namespace :admin do
     resource :session, only: [:new, :create, :destroy]
     resources :accounts, only: [:index, :show, :update, :destroy]
+    resources :users, only: [:index, :show, :update, :destroy]
+    post "users/:id/impersonate", to: "impersonations#create", as: :impersonate_user
+    delete "impersonations", to: "impersonations#destroy", as: :stop_impersonating
     root "dashboard#index"
   end
 
