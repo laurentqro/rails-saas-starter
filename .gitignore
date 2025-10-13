@@ -49,3 +49,6 @@ node_modules
 
 # SimpleCov
 /coverage/
+
+# Claude Code local settings
+.claude/settings.local.json
