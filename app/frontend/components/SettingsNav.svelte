@@ -2,7 +2,7 @@
 <script>
   import { page } from '@inertiajs/svelte'
 
-  const currentPath = $derived($page.url)
+  const currentPath = $derived($page.url.split('?')[0].split('#')[0])
 
   const navItems = [
     { name: 'Profile', path: '/settings/profile', icon: 'user' },
