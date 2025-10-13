@@ -29,6 +29,8 @@ class SettingsController < ApplicationController
   end
 
   def notifications
-    render inertia: "settings/Notifications"
+    render inertia: "settings/Notifications", props: {
+      user: current_user.as_json(only: [:id])
+    }
   end
 end
