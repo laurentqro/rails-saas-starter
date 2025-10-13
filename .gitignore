@@ -47,3 +47,5 @@ node_modules
 # Git worktrees
 .worktrees/
 
+# SimpleCov
+/coverage/

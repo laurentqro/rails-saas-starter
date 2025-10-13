@@ -10,7 +10,6 @@
   "dependencies": {
     "@inertiajs/svelte": "^1.0.0",
     "@tailwindcss/vite": "^4.1.14",
-    "bits-ui": "^0.21.0",
     "svelte": "^5.0.0"
   },
   "devDependencies": {
