@@ -21,7 +21,11 @@ class SettingsController < ApplicationController
   end
 
   def billing
-    render inertia: "settings/Billing"
+    subscription = current_account.active_subscription
+    render inertia: "settings/Billing", props: {
+      subscription: subscription&.as_json(only: [:id, :status, :plan_type, :current_period_end]),
+      is_owner: current_user.role == "owner"
+    }
   end
 
   def notifications
