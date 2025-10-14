@@ -1,7 +1,7 @@
 <script>
 	import { Command as CommandPrimitive } from "bits-ui";
 	import SearchIcon from "@lucide/svelte/icons/search";
-	import { cn } from "app/frontend/lib/utils.js";
+	import { cn } from "$lib/utils.js";
 
 	let {
 		ref = $bindable(null),
