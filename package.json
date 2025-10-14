@@ -10,10 +10,16 @@
   "dependencies": {
     "@inertiajs/svelte": "^1.0.0",
     "@tailwindcss/vite": "^4.1.14",
-    "svelte": "^5.0.0"
+    "clsx": "^2.1.1",
+    "svelte": "^5.0.0",
+    "tailwind-merge": "^3.3.1"
   },
   "devDependencies": {
+    "@internationalized/date": "^3.10.0",
+    "@lucide/svelte": "^0.544.0",
     "@sveltejs/vite-plugin-svelte": "^4.0.0",
+    "bits-ui": "^2.11.5",
+    "tailwind-variants": "^3.1.1",
     "tailwindcss": "^4.0.0",
     "vite": "^5.4.20",
     "vite-plugin-ruby": "^5.1.1"

@@ -1,0 +1,9 @@
+{
+  "compilerOptions": {
+    "baseUrl": ".",
+    "paths": {
+      "$lib/*": ["app/frontend/lib/*"]
+    }
+  },
+  "include": ["app/frontend/**/*"]
+}
