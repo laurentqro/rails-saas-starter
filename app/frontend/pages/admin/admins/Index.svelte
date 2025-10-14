@@ -50,7 +50,7 @@
               <DialogTitle>Create New Admin</DialogTitle>
               <DialogDescription>Add a new administrator to the system.</DialogDescription>
             </DialogHeader>
-            <form on:submit|preventDefault={handleCreate} class="space-y-4">
+            <form onsubmit={(e) => { e.preventDefault(); handleCreate(); }} class="space-y-4">
               <div class="space-y-2">
                 <Label for="email">Email</Label>
                 <Input

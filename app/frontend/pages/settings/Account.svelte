@@ -40,7 +40,7 @@
         </Alert>
       {/if}
 
-      <form on:submit|preventDefault={handleSubmit} class="space-y-6">
+      <form onsubmit={(e) => { e.preventDefault(); handleSubmit(); }} class="space-y-6">
         <div class="space-y-2">
           <Label for="name">Account Name</Label>
           <Input

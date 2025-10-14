@@ -29,7 +29,7 @@
 
       <Card>
         <div class="p-6">
-          <form on:submit|preventDefault={handleSearch} class="flex gap-3 mb-6">
+          <form onsubmit={(e) => { e.preventDefault(); handleSearch(); }} class="flex gap-3 mb-6">
             <Input
               type="search"
               bind:value={searchValue}

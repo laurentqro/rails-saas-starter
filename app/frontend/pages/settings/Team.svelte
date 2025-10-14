@@ -33,7 +33,7 @@
       {#if canManageTeam}
         <div class="mb-8 p-4 bg-gray-50 rounded-lg">
           <h4 class="text-sm font-semibold text-gray-900 mb-4">Invite Team Member</h4>
-          <form on:submit|preventDefault={handleInvite} class="flex gap-3">
+          <form onsubmit={(e) => { e.preventDefault(); handleInvite(); }} class="flex gap-3">
             <div class="flex-1">
               <Input
                 type="email"

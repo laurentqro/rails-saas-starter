@@ -29,7 +29,7 @@
     <div class="px-4 py-5 sm:p-6">
       <h3 class="text-lg font-semibold text-gray-900 mb-6">Profile Settings</h3>
 
-      <form on:submit|preventDefault={handleSubmit} class="space-y-6">
+      <form onsubmit={(e) => { e.preventDefault(); handleSubmit(); }} class="space-y-6">
         <div class="space-y-2">
           <Label for="name">Name</Label>
           <Input

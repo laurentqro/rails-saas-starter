@@ -4,7 +4,7 @@
   import { Button } from '$lib/components/ui/button'
   import { Badge } from '$lib/components/ui/badge'
   import { Label } from '$lib/components/ui/label'
-  import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from '$lib/components/ui/select'
+  import { Select, SelectContent, SelectItem, SelectTrigger } from '$lib/components/ui/select'
   import { router, useForm } from '@inertiajs/svelte'
 
   let { user: targetUser, flash } = $props()
@@ -73,7 +73,7 @@
               <CardTitle>Update Role</CardTitle>
             </CardHeader>
             <CardContent>
-              <form on:submit|preventDefault={updateRole} class="space-y-4">
+              <form onsubmit={(e) => { e.preventDefault(); updateRole(); }} class="space-y-4">
                 <div class="space-y-2">
                   <Label for="role">Role</Label>
                   <Select
@@ -83,7 +83,7 @@
                     }}
                   >
                     <SelectTrigger id="role">
-                      <SelectValue placeholder="Select role" />
+                      {$roleForm.user.role}
                     </SelectTrigger>
                     <SelectContent>
                       <SelectItem value="member">member</SelectItem>
