@@ -5,7 +5,9 @@
   let { user } = $props()
 
   const form = useForm({
-    email_lifecycle_notifications: user.email_lifecycle_notifications
+    user: {
+      email_lifecycle_notifications: user.email_lifecycle_notifications
+    }
   })
 
   function handleToggle() {
@@ -50,7 +52,7 @@
           <label class="flex items-start space-x-3 cursor-pointer">
             <input
               type="checkbox"
-              bind:checked={$form.email_lifecycle_notifications}
+              bind:checked={$form.user.email_lifecycle_notifications}
               on:change={handleToggle}
               disabled={$form.processing}
               class="mt-1 w-4 h-4 text-blue-600 border-gray-300 rounded focus:ring-2 focus:ring-blue-500 disabled:opacity-50"
