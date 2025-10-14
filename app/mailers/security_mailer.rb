@@ -1,5 +1,5 @@
 class SecurityMailer < ApplicationMailer
-  default from: "noreply@example.com"
+  default from: ENV.fetch("MAILER_FROM_EMAIL", "noreply@example.com")
 
   def password_changed(user)
     @user = user

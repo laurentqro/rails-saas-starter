@@ -1,5 +1,5 @@
 class LifecycleMailer < ApplicationMailer
-  default from: "noreply@example.com"
+  default from: ENV.fetch("MAILER_FROM_EMAIL", "noreply@example.com")
 
   def welcome(user)
     @user = user
