@@ -78,14 +78,15 @@ Rails.application.configure do
   }
 
   # Email configuration using environment variables
-  # Supports Postmark, SendGrid, or any SMTP provider
+  # Configured for Brevo (formerly Sendinblue)
   config.action_mailer.smtp_settings = {
-    address: ENV.fetch("SMTP_ADDRESS", "smtp.postmarkapp.com"),
+    address: ENV.fetch("SMTP_ADDRESS", "smtp-relay.brevo.com"),
     port: ENV.fetch("SMTP_PORT", 587).to_i,
     user_name: ENV.fetch("SMTP_USERNAME", ""),
     password: ENV.fetch("SMTP_PASSWORD", ""),
     authentication: :plain,
-    enable_starttls_auto: true
+    enable_starttls_auto: true,
+    domain: ENV.fetch("APP_HOST", "example.com")
   }
 
   # Enable locale fallbacks for I18n (makes lookups for any locale fall back to
