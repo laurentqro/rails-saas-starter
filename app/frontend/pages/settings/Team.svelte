@@ -1,68 +1,85 @@
 <script>
+  import { useForm } from '@inertiajs/svelte'
   import SettingsLayout from '../../components/SettingsLayout.svelte'
+  import { Button } from '$lib/components/ui/button'
+  import { Input } from '$lib/components/ui/input'
+  import { Label } from '$lib/components/ui/label'
+  import { Badge } from '$lib/components/ui/badge'
+  import { Alert, AlertDescription } from '$lib/components/ui/alert'
 
-  let { members, is_admin } = $props()
+  let { user, account, impersonating, team_members = [] } = $props()
+
+  const inviteForm = useForm({
+    email: ''
+  })
+
+  function handleInvite() {
+    $inviteForm.post('/team/invitations', {
+      preserveScroll: true,
+      onSuccess: () => {
+        $inviteForm.reset()
+      }
+    })
+  }
+
+  const canManageTeam = user.role === 'owner' || user.role === 'admin'
 </script>
 
-<SettingsLayout>
+<SettingsLayout {user} {account} {impersonating}>
   {#snippet children()}
     <div class="px-4 py-5 sm:p-6">
-      <div class="flex justify-between items-center mb-6">
-        <h3 class="text-lg font-semibold text-gray-900">Team Members</h3>
-        {#if is_admin}
-          <button
-            disabled
-            class="px-4 py-2 bg-gray-400 text-white rounded-lg cursor-not-allowed"
-            title="Team invitations coming soon"
-          >
-            Invite Member
-          </button>
-        {/if}
-      </div>
+      <h3 class="text-lg font-semibold text-gray-900 mb-6">Team Members</h3>
 
-      <div class="bg-white overflow-hidden">
-        <ul class="divide-y divide-gray-200">
-          {#each members as member}
-            <li class="px-4 py-4 flex items-center justify-between">
-              <div class="flex items-center space-x-3">
-                <div class="w-10 h-10 rounded-full bg-blue-500 flex items-center justify-center text-white font-semibold">
-                  {member.name?.[0]?.toUpperCase() || member.email?.[0]?.toUpperCase()}
-                </div>
-                <div>
-                  <p class="text-sm font-medium text-gray-900">
-                    {member.name || member.email}
-                  </p>
-                  <p class="text-sm text-gray-500">{member.email}</p>
-                </div>
-              </div>
-              <div class="flex items-center space-x-4">
-                <span class="px-3 py-1 text-xs font-medium rounded-full {
-                  member.role === 'owner' ? 'bg-purple-100 text-purple-800' :
-                  member.role === 'admin' ? 'bg-blue-100 text-blue-800' :
-                  'bg-gray-100 text-gray-800'
-                }">
-                  {member.role}
+      {#if canManageTeam}
+        <div class="mb-8 p-4 bg-gray-50 rounded-lg">
+          <h4 class="text-sm font-semibold text-gray-900 mb-4">Invite Team Member</h4>
+          <form onsubmit={(e) => { e.preventDefault(); handleInvite(); }} class="flex gap-3">
+            <div class="flex-1">
+              <Input
+                type="email"
+                bind:value={$inviteForm.email}
+                placeholder="colleague@example.com"
+                disabled={$inviteForm.processing}
+              />
+              {#if $inviteForm.errors.email}
+                <p class="text-sm text-red-600 mt-1">{$inviteForm.errors.email}</p>
+              {/if}
+            </div>
+            <Button type="submit" disabled={$inviteForm.processing}>
+              {$inviteForm.processing ? 'Sending...' : 'Send Invite'}
+            </Button>
+          </form>
+        </div>
+      {/if}
+
+      <div class="space-y-3">
+        {#each team_members as member}
+          <div class="flex items-center justify-between p-4 border border-gray-200 rounded-lg">
+            <div class="flex items-center space-x-3">
+              <div class="h-10 w-10 bg-gray-200 rounded-full flex items-center justify-center">
+                <span class="text-gray-600 font-medium text-sm">
+                  {member.name?.[0]?.toUpperCase() || member.email[0].toUpperCase()}
                 </span>
-                {#if is_admin && member.role !== 'owner'}
-                  <button
-                    disabled
-                    class="text-sm text-gray-400 cursor-not-allowed"
-                    title="Team management coming soon"
-                  >
-                    Manage
-                  </button>
+              </div>
+              <div>
+                <p class="text-sm font-medium text-gray-900">{member.name || member.email}</p>
+                {#if member.name}
+                  <p class="text-sm text-gray-500">{member.email}</p>
                 {/if}
               </div>
-            </li>
-          {/each}
-        </ul>
+            </div>
+            <Badge variant={member.role === 'owner' ? 'default' : 'secondary'}>
+              {member.role}
+            </Badge>
+          </div>
+        {/each}
       </div>
 
-      <div class="mt-6 bg-blue-50 border border-blue-200 rounded-lg p-4">
-        <p class="text-sm text-blue-800">
-          <strong>Coming soon:</strong> Invite team members, manage roles, and remove users.
-        </p>
-      </div>
+      {#if team_members.length === 0}
+        <Alert>
+          <AlertDescription>No team members yet. Invite someone to get started!</AlertDescription>
+        </Alert>
+      {/if}
     </div>
   {/snippet}
 </SettingsLayout>

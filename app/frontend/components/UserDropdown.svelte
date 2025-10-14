@@ -1,102 +1,63 @@
-<!-- app/frontend/components/UserDropdown.svelte -->
 <script>
-  import { router, page } from '@inertiajs/svelte'
+  import { DropdownMenu, DropdownMenuContent, DropdownMenuItem, DropdownMenuLabel, DropdownMenuSeparator, DropdownMenuTrigger } from '$lib/components/ui/dropdown-menu'
+  import { Avatar, AvatarFallback } from '$lib/components/ui/avatar'
+  import { Button } from '$lib/components/ui/button'
+  import { router } from '@inertiajs/svelte'
 
   let { user, account } = $props()
-  let isOpen = $state(false)
-  let dropdownRef = $state(null)
 
-  function toggleDropdown() {
-    isOpen = !isOpen
+  function getInitials(name) {
+    if (!name) return 'U'
+    return name
+      .split(' ')
+      .map(n => n[0])
+      .join('')
+      .toUpperCase()
+      .slice(0, 2)
   }
 
-  function closeDropdown() {
-    isOpen = false
-  }
-
-  function signOut() {
+  function handleSignOut() {
     router.delete('/session')
   }
-
-  function handleKeydown(event) {
-    if (event.key === 'Escape') {
-      closeDropdown()
-    }
-  }
-
-  function handleClickOutside(event) {
-    if (dropdownRef && !dropdownRef.contains(event.target)) {
-      closeDropdown()
-    }
-  }
-
-  $effect(() => {
-    if (isOpen) {
-      document.addEventListener('click', handleClickOutside)
-      document.addEventListener('keydown', handleKeydown)
-      return () => {
-        document.removeEventListener('click', handleClickOutside)
-        document.removeEventListener('keydown', handleKeydown)
-      }
-    }
-  })
 </script>
 
-<div class="relative" bind:this={dropdownRef}>
-  <button
-    onclick={toggleDropdown}
-    aria-expanded={isOpen}
-    aria-haspopup="true"
-    class="flex items-center space-x-3 focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-blue-500 rounded-lg px-3 py-2 hover:bg-gray-100"
-  >
-    <div class="w-8 h-8 rounded-full bg-blue-500 flex items-center justify-center text-white font-semibold">
-      {user?.name?.[0]?.toUpperCase() || user?.email?.[0]?.toUpperCase() || '?'}
-    </div>
-    <span class="text-sm font-medium text-gray-700">{user?.name || user?.email}</span>
-    <svg class="w-4 h-4 text-gray-400" fill="currentColor" viewBox="0 0 20 20">
-      <path fill-rule="evenodd" d="M5.293 7.293a1 1 0 011.414 0L10 10.586l3.293-3.293a1 1 0 111.414 1.414l-4 4a1 1 0 01-1.414 0l-4-4a1 1 0 010-1.414z" clip-rule="evenodd" />
-    </svg>
-  </button>
-
-  {#if isOpen}
-    <div
-      class="absolute right-0 mt-2 w-48 bg-white rounded-lg shadow-lg py-1 z-10 border border-gray-200"
-      role="menu"
-      aria-orientation="vertical"
-    >
-      <a
-        href="/settings/profile"
-        onclick={closeDropdown}
-        role="menuitem"
-        class="block px-4 py-2 text-sm text-gray-700 hover:bg-gray-100"
-      >
-        Profile
-      </a>
-      {#if $page.props.is_super_admin}
-        <a
-          href="/admin"
-          onclick={closeDropdown}
-          role="menuitem"
-          class="block px-4 py-2 text-sm text-gray-700 hover:bg-gray-100"
-        >
-          Admin Panel
-        </a>
-      {/if}
-      <a
-        href="/settings/account"
-        role="menuitem"
-        class="block px-4 py-2 text-sm text-gray-700 hover:bg-gray-100"
-      >
-        Account Settings
-      </a>
-      <hr class="my-1 border-gray-200" />
-      <button
-        onclick={signOut}
-        role="menuitem"
-        class="block w-full text-left px-4 py-2 text-sm text-gray-700 hover:bg-gray-100"
-      >
-        Sign Out
-      </button>
-    </div>
-  {/if}
-</div>
+<DropdownMenu>
+  <DropdownMenuTrigger asChild>
+    <Button variant="ghost" class="relative h-10 w-10 rounded-full">
+      <Avatar>
+        <AvatarFallback class="bg-blue-600 text-white">
+          {getInitials(user.name || user.email)}
+        </AvatarFallback>
+      </Avatar>
+    </Button>
+  </DropdownMenuTrigger>
+  <DropdownMenuContent class="w-56" align="end">
+    <DropdownMenuLabel>
+      <div class="flex flex-col space-y-1">
+        <p class="text-sm font-medium leading-none">{user.name || user.email}</p>
+        <p class="text-xs leading-none text-muted-foreground">{account.name}</p>
+      </div>
+    </DropdownMenuLabel>
+    <DropdownMenuSeparator />
+    <DropdownMenuItem on:click={() => router.visit('/settings/profile')}>
+      <svg class="mr-2 h-4 w-4" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M16 7a4 4 0 11-8 0 4 4 0 018 0zM12 14a7 7 0 00-7 7h14a7 7 0 00-7-7z" />
+      </svg>
+      Profile
+    </DropdownMenuItem>
+    <DropdownMenuItem on:click={() => router.visit('/settings/account')}>
+      <svg class="mr-2 h-4 w-4" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10.325 4.317c.426-1.756 2.924-1.756 3.35 0a1.724 1.724 0 002.573 1.066c1.543-.94 3.31.826 2.37 2.37a1.724 1.724 0 001.065 2.572c1.756.426 1.756 2.924 0 3.35a1.724 1.724 0 00-1.066 2.573c.94 1.543-.826 3.31-2.37 2.37a1.724 1.724 0 00-2.572 1.065c-.426 1.756-2.924 1.756-3.35 0a1.724 1.724 0 00-2.573-1.066c-1.543.94-3.31-.826-2.37-2.37a1.724 1.724 0 00-1.065-2.572c-1.756-.426-1.756-2.924 0-3.35a1.724 1.724 0 001.066-2.573c-.94-1.543.826-3.31 2.37-2.37.996.608 2.296.07 2.572-1.065z" />
+        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 12a3 3 0 11-6 0 3 3 0 016 0z" />
+      </svg>
+      Settings
+    </DropdownMenuItem>
+    <DropdownMenuSeparator />
+    <DropdownMenuItem on:click={handleSignOut}>
+      <svg class="mr-2 h-4 w-4" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17 16l4-4m0 0l-4-4m4 4H7m6 4v1a3 3 0 01-3 3H6a3 3 0 01-3-3V7a3 3 0 013-3h4a3 3 0 013 3v1" />
+      </svg>
+      Sign out
+    </DropdownMenuItem>
+  </DropdownMenuContent>
+</DropdownMenu>

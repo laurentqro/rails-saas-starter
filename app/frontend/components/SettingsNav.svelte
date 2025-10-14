@@ -1,33 +1,41 @@
-<!-- app/frontend/components/SettingsNav.svelte -->
 <script>
   import { page } from '@inertiajs/svelte'
 
-  const currentPath = $derived($page.url.split('?')[0].split('#')[0])
-
   const navItems = [
-    { name: 'Profile', path: '/settings/profile', icon: 'user' },
-    { name: 'Account', path: '/settings/account', icon: 'building' },
-    { name: 'Team', path: '/settings/team', icon: 'users' },
-    { name: 'Billing', path: '/settings/billing', icon: 'credit-card' },
-    { name: 'Notifications', path: '/settings/notifications', icon: 'bell' }
+    { href: '/settings/profile', label: 'Profile', icon: 'user' },
+    { href: '/settings/account', label: 'Account', icon: 'building' },
+    { href: '/settings/notifications', label: 'Notifications', icon: 'bell' },
+    { href: '/settings/team', label: 'Team', icon: 'users' },
+    { href: '/settings/billing', label: 'Billing', icon: 'credit-card' }
   ]
 
-  function isActive(path) {
-    return currentPath === path
+  function isActive(href) {
+    return $page.url === href
+  }
+
+  const icons = {
+    user: 'M16 7a4 4 0 11-8 0 4 4 0 018 0zM12 14a7 7 0 00-7 7h14a7 7 0 00-7-7z',
+    building: 'M3 12l2-2m0 0l7-7 7 7M5 10v10a1 1 0 001 1h3m10-11l2 2m-2-2v10a1 1 0 01-1 1h-3m-6 0a1 1 0 001-1v-4a1 1 0 011-1h2a1 1 0 011 1v4a1 1 0 001 1m-6 0h6',
+    bell: 'M15 17h5l-1.405-1.405A2.032 2.032 0 0118 14.158V11a6.002 6.002 0 00-4-5.659V5a2 2 0 10-4 0v.341C7.67 6.165 6 8.388 6 11v3.159c0 .538-.214 1.055-.595 1.436L4 17h5m6 0v1a3 3 0 11-6 0v-1m6 0H9',
+    users: 'M12 4.354a4 4 0 110 5.292M15 21H3v-1a6 6 0 0112 0v1zm0 0h6v-1a6 6 0 00-9-5.197M13 7a4 4 0 11-8 0 4 4 0 018 0z',
+    'credit-card': 'M3 10h18M7 15h1m4 0h1m-7 4h12a3 3 0 003-3V8a3 3 0 00-3-3H6a3 3 0 00-3 3v8a3 3 0 003 3z'
   }
 </script>
 
 <nav class="space-y-1">
   {#each navItems as item}
     <a
-      href={item.path}
-      class="flex items-center px-3 py-2 text-sm font-medium rounded-lg transition-colors {
-        isActive(item.path)
+      href={item.href}
+      class="flex items-center px-3 py-2 text-sm font-medium rounded-md transition-colors {
+        isActive(item.href)
           ? 'bg-blue-50 text-blue-700'
-          : 'text-gray-700 hover:bg-gray-100'
+          : 'text-gray-700 hover:bg-gray-50 hover:text-gray-900'
       }"
     >
-      <span class="truncate">{item.name}</span>
+      <svg class="mr-3 h-5 w-5" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d={icons[item.icon]} />
+      </svg>
+      {item.label}
     </a>
   {/each}
 </nav>

@@ -1,68 +1,67 @@
 <script>
   import SettingsLayout from '../../components/SettingsLayout.svelte'
+  import { Button } from '$lib/components/ui/button'
+  import { Badge } from '$lib/components/ui/badge'
+  import { Alert, AlertDescription } from '$lib/components/ui/alert'
 
-  let { subscription, is_owner } = $props()
+  let { user, account, impersonating, subscription } = $props()
+
+  const canManageBilling = user.role === 'owner' || user.role === 'admin'
 </script>
 
-<SettingsLayout>
+<SettingsLayout {user} {account} {impersonating}>
   {#snippet children()}
     <div class="px-4 py-5 sm:p-6">
       <h3 class="text-lg font-semibold text-gray-900 mb-6">Billing & Subscription</h3>
 
-      {#if !is_owner}
-        <div class="bg-yellow-50 border border-yellow-200 rounded-lg p-4 mb-6">
-          <p class="text-sm text-yellow-800">
-            Only the account owner can manage billing and subscriptions.
-          </p>
+      {#if !canManageBilling}
+        <Alert>
+          <AlertDescription>
+            Only account owners and admins can manage billing.
+          </AlertDescription>
+        </Alert>
+      {:else if subscription}
+        <div class="space-y-6">
+          <div class="p-4 border border-gray-200 rounded-lg">
+            <div class="flex items-center justify-between mb-4">
+              <h4 class="text-base font-semibold text-gray-900">Current Plan</h4>
+              <Badge variant={subscription.status === 'active' ? 'default' : 'secondary'}>
+                {subscription.status}
+              </Badge>
+            </div>
+
+            <div class="space-y-2 text-sm">
+              <div class="flex justify-between">
+                <span class="text-gray-600">Plan:</span>
+                <span class="font-medium text-gray-900">{subscription.product_name || 'Pro Plan'}</span>
+              </div>
+              {#if subscription.current_period_end}
+                <div class="flex justify-between">
+                  <span class="text-gray-600">Renewal Date:</span>
+                  <span class="font-medium text-gray-900">
+                    {new Date(subscription.current_period_end).toLocaleDateString()}
+                  </span>
+                </div>
+              {/if}
+            </div>
+          </div>
+
+          <div class="flex gap-3">
+            <Button variant="outline">Change Plan</Button>
+            <Button variant="outline">Update Payment Method</Button>
+            <Button variant="destructive">Cancel Subscription</Button>
+          </div>
+        </div>
+      {:else}
+        <Alert>
+          <AlertDescription>
+            No active subscription. Upgrade to unlock premium features.
+          </AlertDescription>
+        </Alert>
+        <div class="mt-6">
+          <Button>Upgrade Now</Button>
         </div>
       {/if}
-
-      <div class="bg-white border border-gray-200 rounded-lg p-6">
-        <h4 class="text-base font-semibold text-gray-900 mb-4">Current Plan</h4>
-
-        {#if subscription}
-          <div class="space-y-3">
-            <div class="flex justify-between">
-              <span class="text-sm text-gray-600">Status</span>
-              <span class="text-sm font-medium text-gray-900 capitalize">{subscription.status}</span>
-            </div>
-            <div class="flex justify-between">
-              <span class="text-sm text-gray-600">Plan</span>
-              <span class="text-sm font-medium text-gray-900">{subscription.plan_type || 'Free'}</span>
-            </div>
-            {#if subscription.current_period_end}
-              <div class="flex justify-between">
-                <span class="text-sm text-gray-600">Renews</span>
-                <span class="text-sm font-medium text-gray-900">
-                  {new Date(subscription.current_period_end).toLocaleDateString()}
-                </span>
-              </div>
-            {/if}
-          </div>
-        {:else}
-          <p class="text-sm text-gray-600">
-            No active subscription. You're currently on the free plan.
-          </p>
-        {/if}
-
-        {#if is_owner}
-          <div class="mt-6 pt-6 border-t border-gray-200">
-            <button
-              disabled
-              class="px-4 py-2 bg-gray-400 text-white rounded-lg cursor-not-allowed"
-              title="Polar.sh integration coming soon"
-            >
-              Manage Subscription
-            </button>
-          </div>
-        {/if}
-      </div>
-
-      <div class="mt-6 bg-blue-50 border border-blue-200 rounded-lg p-4">
-        <p class="text-sm text-blue-800">
-          <strong>Coming soon:</strong> Polar.sh integration for subscription management, invoices, and payment methods.
-        </p>
-      </div>
     </div>
   {/snippet}
 </SettingsLayout>

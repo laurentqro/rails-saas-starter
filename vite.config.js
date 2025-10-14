@@ -2,6 +2,7 @@ import { defineConfig } from 'vite'
 import RubyPlugin from 'vite-plugin-ruby'
 import { svelte } from '@sveltejs/vite-plugin-svelte'
 import tailwindcss from '@tailwindcss/vite'
+import path from 'path'
 
 export default defineConfig({
   plugins: [
@@ -11,7 +12,8 @@ export default defineConfig({
   ],
   resolve: {
     alias: {
-      '@': '/app/frontend'
+      '@': path.resolve(__dirname, './app/frontend'),
+      '$lib': path.resolve(__dirname, './app/frontend/lib')
     }
   },
   build: {
