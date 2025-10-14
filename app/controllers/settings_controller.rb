@@ -7,24 +7,24 @@ class SettingsController < ApplicationController
 
   def account
     render inertia: "settings/Account", props: {
-      account: current_account.as_json(only: [:id, :name, :subdomain, :plan_type]),
-      is_admin: current_user.admin?
+      user: current_user.as_json(only: [:id, :email, :name, :avatar_url, :role]),
+      account: current_account.as_json(only: [:id, :name, :subdomain, :plan_type])
     }
   end
 
   def team
     members = current_account.users.order(created_at: :asc)
     render inertia: "settings/Team", props: {
-      members: members.as_json(only: [:id, :email, :name, :role, :created_at]),
-      is_admin: current_user.admin?
+      user: current_user.as_json(only: [:id, :email, :name, :avatar_url, :role]),
+      team_members: members.as_json(only: [:id, :email, :name, :role, :created_at])
     }
   end
 
   def billing
     subscription = current_account.active_subscription
     render inertia: "settings/Billing", props: {
-      subscription: subscription&.as_json(only: [:id, :status, :plan_type, :current_period_end]),
-      is_owner: current_user.role == "owner"
+      user: current_user.as_json(only: [:id, :email, :name, :avatar_url, :role]),
+      subscription: subscription&.as_json(only: [:id, :status, :plan_type, :current_period_end])
     }
   end
 end

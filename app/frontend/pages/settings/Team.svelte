@@ -7,7 +7,7 @@
   import { Badge } from '$lib/components/ui/badge'
   import { Alert, AlertDescription } from '$lib/components/ui/alert'
 
-  let { user, account, impersonating, team_members = [] } = $props()
+  let { user, team_members = [] } = $props()
 
   const inviteForm = useForm({
     email: ''
@@ -25,7 +25,7 @@
   const canManageTeam = user.role === 'owner' || user.role === 'admin'
 </script>
 
-<SettingsLayout {user} {account} {impersonating}>
+<SettingsLayout>
   {#snippet children()}
     <div class="px-4 py-5 sm:p-6">
       <h3 class="text-lg font-semibold text-gray-900 mb-6">Team Members</h3>

@@ -5,7 +5,7 @@
   import { Input } from '$lib/components/ui/input'
   import { Label } from '$lib/components/ui/label'
 
-  let { user, account, impersonating } = $props()
+  let { user } = $props()
 
   const form = useForm({
     user: {
@@ -24,7 +24,7 @@
   }
 </script>
 
-<SettingsLayout {user} {account} {impersonating}>
+<SettingsLayout>
   {#snippet children()}
     <div class="px-4 py-5 sm:p-6">
       <h3 class="text-lg font-semibold text-gray-900 mb-6">Profile Settings</h3>

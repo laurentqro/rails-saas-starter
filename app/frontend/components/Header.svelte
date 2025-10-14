@@ -1,11 +1,14 @@
 <script>
+  import { page } from '@inertiajs/svelte'
   import { Button } from '$lib/components/ui/button'
   import { DropdownMenu, DropdownMenuContent, DropdownMenuItem, DropdownMenuSeparator, DropdownMenuTrigger } from '$lib/components/ui/dropdown-menu'
   import { Avatar, AvatarFallback } from '$lib/components/ui/avatar'
   import UserDropdown from './UserDropdown.svelte'
   import ImpersonationBanner from './ImpersonationBanner.svelte'
 
-  let { user, account, impersonating } = $props()
+  const user = $derived($page.props.current_user)
+  const account = $derived($page.props.current_account)
+  const impersonating = $derived($page.props.impersonating_user)
 
   function getInitials(name) {
     return name

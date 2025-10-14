@@ -4,12 +4,12 @@
   import { Badge } from '$lib/components/ui/badge'
   import { Alert, AlertDescription } from '$lib/components/ui/alert'
 
-  let { user, account, impersonating, subscription } = $props()
+  let { user, subscription } = $props()
 
   const canManageBilling = user.role === 'owner' || user.role === 'admin'
 </script>
 
-<SettingsLayout {user} {account} {impersonating}>
+<SettingsLayout>
   {#snippet children()}
     <div class="px-4 py-5 sm:p-6">
       <h3 class="text-lg font-semibold text-gray-900 mb-6">Billing & Subscription</h3>

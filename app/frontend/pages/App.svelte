@@ -1,13 +1,16 @@
 <script>
+  import { page } from '@inertiajs/svelte'
   import Header from '../components/Header.svelte'
   import { Card, CardContent, CardDescription, CardHeader, CardTitle } from '$lib/components/ui/card'
   import { Alert, AlertDescription } from '$lib/components/ui/alert'
 
-  let { user, account, impersonating, flash } = $props()
+  const user = $derived($page.props.current_user)
+  const account = $derived($page.props.current_account)
+  const flash = $derived($page.props.flash)
 </script>
 
 <div class="min-h-screen bg-gray-50">
-  <Header {user} {account} {impersonating} />
+  <Header />
 
   <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8">
     {#if flash?.notice}
