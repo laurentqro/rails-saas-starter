@@ -19,7 +19,7 @@ Rails.application.routes.draw do
     get :account
     get :team
     get :billing
-    get :notifications
+    resource :notifications, only: [:show, :update]
   end
   get "settings", to: redirect("/settings/profile")
 

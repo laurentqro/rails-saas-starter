@@ -27,10 +27,4 @@ class SettingsController < ApplicationController
       is_owner: current_user.role == "owner"
     }
   end
-
-  def notifications
-    render inertia: "settings/Notifications", props: {
-      user: current_user.as_json(only: [:id])
-    }
-  end
 end
