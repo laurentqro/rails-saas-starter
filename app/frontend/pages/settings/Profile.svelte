@@ -1,89 +1,68 @@
 <script>
   import { useForm } from '@inertiajs/svelte'
   import SettingsLayout from '../../components/SettingsLayout.svelte'
+  import { Button } from '$lib/components/ui/button'
+  import { Input } from '$lib/components/ui/input'
+  import { Label } from '$lib/components/ui/label'
 
-  let { user } = $props()
+  let { user, account, impersonating } = $props()
 
   const form = useForm({
-    name: user.name || '',
-    email: user.email,
-    avatar_url: user.avatar_url || ''
+    user: {
+      name: user.name || '',
+      email: user.email
+    }
   })
 
-  function submit() {
+  function handleSubmit() {
     $form.patch(`/users/${user.id}`, {
+      preserveScroll: true,
       onSuccess: () => {
-        // Success message handled by flash
+        // Flash message will be handled by the server
       }
     })
   }
 </script>
 
-<SettingsLayout>
+<SettingsLayout {user} {account} {impersonating}>
   {#snippet children()}
     <div class="px-4 py-5 sm:p-6">
       <h3 class="text-lg font-semibold text-gray-900 mb-6">Profile Settings</h3>
 
-      <form onsubmit={submit}>
-        <div class="space-y-6">
-          <!-- Name -->
-          <div>
-            <label for="name" class="block text-sm font-medium text-gray-700 mb-1">
-              Name
-            </label>
-            <input
-              type="text"
-              id="name"
-              bind:value={$form.name}
-              class="mt-1 block w-full rounded-md border-gray-300 shadow-sm focus:border-blue-500 focus:ring-blue-500 sm:text-sm"
-            />
-            {#if $form.errors.name}
-              <p class="mt-1 text-sm text-red-600">{$form.errors.name}</p>
-            {/if}
-          </div>
-
-          <!-- Email -->
-          <div>
-            <label for="email" class="block text-sm font-medium text-gray-700 mb-1">
-              Email
-            </label>
-            <input
-              type="email"
-              id="email"
-              bind:value={$form.email}
-              class="mt-1 block w-full rounded-md border-gray-300 shadow-sm focus:border-blue-500 focus:ring-blue-500 sm:text-sm"
-            />
-            {#if $form.errors.email}
-              <p class="mt-1 text-sm text-red-600">{$form.errors.email}</p>
-            {/if}
-          </div>
-
-          <!-- Avatar URL -->
-          <div>
-            <label for="avatar_url" class="block text-sm font-medium text-gray-700 mb-1">
-              Avatar URL
-            </label>
-            <input
-              type="url"
-              id="avatar_url"
-              bind:value={$form.avatar_url}
-              placeholder="https://example.com/avatar.jpg"
-              class="mt-1 block w-full rounded-md border-gray-300 shadow-sm focus:border-blue-500 focus:ring-blue-500 sm:text-sm"
-            />
-            {#if $form.errors.avatar_url}
-              <p class="mt-1 text-sm text-red-600">{$form.errors.avatar_url}</p>
-            {/if}
-          </div>
+      <form on:submit|preventDefault={handleSubmit} class="space-y-6">
+        <div class="space-y-2">
+          <Label for="name">Name</Label>
+          <Input
+            id="name"
+            type="text"
+            bind:value={$form.user.name}
+            placeholder="Your name"
+            disabled={$form.processing}
+          />
+          {#if $form.errors['user.name']}
+            <p class="text-sm text-red-600">{$form.errors['user.name']}</p>
+          {/if}
         </div>
 
-        <div class="mt-6 flex justify-end">
-          <button
-            type="submit"
+        <div class="space-y-2">
+          <Label for="email">Email</Label>
+          <Input
+            id="email"
+            type="email"
+            bind:value={$form.user.email}
+            placeholder="you@example.com"
             disabled={$form.processing}
-            class="px-4 py-2 bg-blue-600 text-white rounded-lg hover:bg-blue-700 focus:outline-none focus:ring-2 focus:ring-blue-500 focus:ring-offset-2 disabled:opacity-50 disabled:cursor-not-allowed"
-          >
-            {$form.processing ? 'Saving...' : 'Save Changes'}
-          </button>
+          />
+          {#if $form.errors['user.email']}
+            <p class="text-sm text-red-600">{$form.errors['user.email']}</p>
+          {/if}
+          <p class="text-sm text-gray-500">We'll send a magic link to sign in with this email.</p>
+        </div>
+
+        <div class="flex justify-end">
+          <Button type="submit" disabled={$form.processing}>
+            {$form.processing ? 'Saving...' : 'Save changes'}
+          </Button>
         </div>
       </form>
     </div>
