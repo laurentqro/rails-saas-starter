@@ -56,6 +56,12 @@ class MagicLinksController < ApplicationController
       role: :owner
     ).tap do |new_user|
       account.update!(owner: new_user)
+
+      # Publish welcome event for new user
+      ActiveSupport::Notifications.instrument(
+        "lifecycle.welcome",
+        user: new_user
+      )
     end
   end
 

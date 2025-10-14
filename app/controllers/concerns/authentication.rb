@@ -42,6 +42,32 @@ module Authentication
       user.sessions.create!(user_agent: request.user_agent, ip_address: request.remote_ip).tap do |session|
         Current.session = session
         cookies.signed.permanent[:session_id] = { value: session.id, httponly: true, same_site: :lax }
+
+        # Check for suspicious login (new IP address)
+        check_suspicious_login(user, request.remote_ip, request.user_agent)
+      end
+    end
+
+    def check_suspicious_login(user, current_ip, user_agent)
+      # Get IPs from sessions in the last 30 days (excluding the current session by checking earlier than now)
+      # We need to reload to get an accurate count since we just created a session
+      recent_ips = user.sessions
+                      .where("created_at < ?", Time.current)
+                      .where("created_at > ?", 30.days.ago)
+                      .pluck(:ip_address)
+                      .uniq
+
+      # Remove the current IP to see if there are OTHER previous sessions
+      previous_ips = recent_ips - [current_ip]
+
+      # If user has previous sessions from other IPs (meaning this is a new IP), publish event
+      if previous_ips.any?
+        ActiveSupport::Notifications.instrument(
+          "security.suspicious_login",
+          user: user,
+          ip_address: current_ip,
+          user_agent: user_agent
+        )
       end
     end
 

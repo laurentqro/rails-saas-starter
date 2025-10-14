@@ -15,7 +15,8 @@ class MagicLinksControllerTest < ActionDispatch::IntegrationTest
   test "create with new email creates user and account, sends link" do
     assert_difference "User.count", 1 do
       assert_difference "Account.count", 1 do
-        assert_enqueued_jobs 1, only: ActionMailer::MailDeliveryJob do
+        # Now sends 2 emails: magic link + welcome email
+        assert_enqueued_jobs 2, only: ActionMailer::MailDeliveryJob do
           post magic_links_path, params: {
             email: "newuser@example.com",
             name: "New User",

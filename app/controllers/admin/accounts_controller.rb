@@ -36,6 +36,14 @@ class Admin::AccountsController < Admin::BaseController
   end
 
   def destroy
+    # Notify all users in the account before deletion
+    @account.users.each do |user|
+      ActiveSupport::Notifications.instrument(
+        "security.account_deletion_requested",
+        user: user
+      )
+    end
+
     @account.destroy
     redirect_to admin_accounts_path, notice: "Account deleted"
   end
