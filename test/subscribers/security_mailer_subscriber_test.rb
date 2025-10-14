@@ -11,8 +11,8 @@ class SecurityMailerSubscriberTest < ActiveSupport::TestCase
     ActiveSupport::Notifications.notifier.listeners_for("security.suspicious_login").clear
     ActiveSupport::Notifications.notifier.listeners_for("security.account_deletion_requested").clear
 
-    # Initialize subscriber once for all tests
-    SecurityMailerSubscriber.new
+    # Subscribe once for all tests
+    SecurityMailerSubscriber.subscribe!
   end
 
   setup do
@@ -52,6 +52,54 @@ class SecurityMailerSubscriberTest < ActiveSupport::TestCase
     perform_enqueued_jobs do
       assert_no_emails do
         ActiveSupport::Notifications.instrument("security.password_changed", user: nil)
+      end
+    end
+  end
+
+  test "ignores suspicious login events with missing ip_address" do
+    perform_enqueued_jobs do
+      assert_no_emails do
+        ActiveSupport::Notifications.instrument(
+          "security.suspicious_login",
+          user: @user,
+          ip_address: nil,
+          user_agent: "Chrome on MacOS"
+        )
+      end
+    end
+  end
+
+  test "ignores suspicious login events with missing user_agent" do
+    perform_enqueued_jobs do
+      assert_no_emails do
+        ActiveSupport::Notifications.instrument(
+          "security.suspicious_login",
+          user: @user,
+          ip_address: "192.168.1.1",
+          user_agent: nil
+        )
+      end
+    end
+  end
+
+  test "prevents duplicate subscriptions" do
+    # Get initial listener counts
+    initial_password_count = ActiveSupport::Notifications.notifier.listeners_for("security.password_changed").size
+    initial_suspicious_count = ActiveSupport::Notifications.notifier.listeners_for("security.suspicious_login").size
+    initial_deletion_count = ActiveSupport::Notifications.notifier.listeners_for("security.account_deletion_requested").size
+
+    # Try to subscribe again (should be ignored due to guard)
+    SecurityMailerSubscriber.subscribe!
+
+    # Listener counts should remain the same
+    assert_equal initial_password_count, ActiveSupport::Notifications.notifier.listeners_for("security.password_changed").size
+    assert_equal initial_suspicious_count, ActiveSupport::Notifications.notifier.listeners_for("security.suspicious_login").size
+    assert_equal initial_deletion_count, ActiveSupport::Notifications.notifier.listeners_for("security.account_deletion_requested").size
+
+    # Verify we still only send one email per event
+    perform_enqueued_jobs do
+      assert_emails 1 do
+        ActiveSupport::Notifications.instrument("security.password_changed", user: @user)
       end
     end
   end
