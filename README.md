@@ -36,6 +36,8 @@ See [docs/SETUP.md](docs/SETUP.md) for detailed instructions.
 - [Architecture](docs/ARCHITECTURE.md)
 - [Customization](docs/CUSTOMIZATION.md)
 - [Polar Setup](docs/POLAR_SETUP.md)
+- [Email Notifications](docs/EMAIL_NOTIFICATIONS.md)
+- [Admin Panel](docs/ADMIN_PANEL.md)
 - [Testing](docs/TESTING.md)
 - [Deployment](docs/DEPLOYMENT.md)
 
